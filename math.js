@@ -20,8 +20,29 @@
     "\\tau": "τ",
     "\\ell": "ℓ",
     "\\sum": "∑",
+    "\\prod": "∏",
     "\\int": "∫",
     "\\infty": "∞",
+    "\\cup": "∪",
+    "\\cap": "∩",
+    "\\bigcup": "⋃",
+    "\\bigcap": "⋂",
+    "\\setminus": "∖",
+    "\\emptyset": "∅",
+    "\\subset": "⊂",
+    "\\subseteq": "⊆",
+    "\\notin": "∉",
+    "\\mid": "|",
+    "\\lfloor": "⌊",
+    "\\rfloor": "⌋",
+    "\\lceil": "⌈",
+    "\\rceil": "⌉",
+    "\\spadesuit": "♠",
+    "\\heartsuit": "♥",
+    "\\diamondsuit": "♦",
+    "\\clubsuit": "♣",
+    "\\det": "det",
+    "\\bmod": " mod ",
     "\\times": "×",
     "\\cdot": "·",
     "\\pm": "±",
@@ -41,6 +62,9 @@
     "\\propto": "∝",
     "\\Rightarrow": "⇒",
     "\\implies": "⇒",
+    "\\iff": "⇔",
+    "\\Leftrightarrow": "⇔",
+    "\\leftrightarrow": "↔",
     "\\to": "→",
     "\\rightarrow": "→",
     "\\leftarrow": "←",
@@ -120,7 +144,7 @@
           while (expr[j] === " ") j++;
           const delim = expr[j] || "";
           if (delim === "\\") {
-            const dm = expr.slice(j).match(/^\\[{}|]/);
+            const dm = expr.slice(j).match(/^\\(?:[{}|]|lfloor|rfloor|lceil|rceil)/);
             if (dm) {
               out += GREEK_AND_SYM[dm[0]] || "";
               i = j + dm[0].length;
@@ -137,6 +161,31 @@
             continue;
           }
         }
+        if (expr.startsWith("\\pmod", i) && !/[a-zA-Z]/.test(expr[i + 5] || "")) {
+          let j = i + 5;
+          while (expr[j] === " ") j++;
+          const body = readBraced(expr, j);
+          out += ` (mod ${convertExpr(body.content)})`;
+          i = body.next;
+          continue;
+        }
+        if (expr.startsWith("\\begin{", i)) {
+          const mEnv = expr.slice(i).match(/^\\begin\{(pmatrix|bmatrix)\}/);
+          if (mEnv) {
+            const envName = mEnv[1];
+            const endTag = `\\end{${envName}}`;
+            const endIdx = expr.indexOf(endTag, i + mEnv[0].length);
+            if (endIdx !== -1) {
+              const rawMat = expr.slice(i + mEnv[0].length, endIdx);
+              const rows = rawMat.split("\\\\").map((r) => r.split("&").map((c) => `<span>${convertExpr(c.trim())}</span>`).join(""));
+              const openB = envName === "pmatrix" ? "(" : "[";
+              const closeB = envName === "pmatrix" ? ")" : "]";
+              out += `${openB}<span class="m-mat">${rows.map((r) => `<span class="m-mat-row">${r}</span>`).join("")}</span>${closeB}`;
+              i = endIdx + endTag.length;
+              continue;
+            }
+          }
+        }
         if (expr.startsWith("\\frac", i) && !/[a-zA-Z]/.test(expr[i + 5] || "")) {
           let j = i + 5;
           while (expr[j] === " ") j++;
@@ -146,6 +195,25 @@
           const den = readBraced(expr, j);
           out += `<span class="m-frac"><span class="m-num">${convertExpr(num.content)}</span><span class="m-den">${convertExpr(den.content)}</span></span>`;
           i = den.next;
+          continue;
+        }
+        if (expr.startsWith("\\binom", i) && !/[a-zA-Z]/.test(expr[i + 6] || "")) {
+          let j = i + 6;
+          while (expr[j] === " ") j++;
+          const top = readBraced(expr, j);
+          j = top.next;
+          while (expr[j] === " ") j++;
+          const bot = readBraced(expr, j);
+          out += `(<span class="m-binom"><span class="m-num">${convertExpr(top.content)}</span><span class="m-den">${convertExpr(bot.content)}</span></span>)`;
+          i = bot.next;
+          continue;
+        }
+        if ((expr.startsWith("\\bar", i) || expr.startsWith("\\overline", i)) && !/[a-zA-Z]/.test(expr[i + (expr.startsWith("\\bar", i) ? 4 : 9)] || "")) {
+          let j = i + (expr.startsWith("\\bar", i) ? 4 : 9);
+          while (expr[j] === " ") j++;
+          const body = readBraced(expr, j);
+          out += `<span class="m-bar">${convertExpr(body.content)}</span>`;
+          i = body.next;
           continue;
         }
         if (expr.startsWith("\\sqrt", i) && !/[a-zA-Z]/.test(expr[i + 5] || "")) {

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Probability — Topic-Wise NCERT &amp; JEE Solutions (231 Qs)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav class="top-switcher">
+    <div class="container switcher-inner">
+      <a class="switch-link" href="index.html">Physics: COM &amp; Collision (201 Qs)</a>
+      <a class="switch-link active" href="probability.html">Maths: Probability — Topic-Wise (231 Qs)</a>
+    </div>
+  </nav>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div>
+        <div class="eyebrow">ALLEN Mathematics · Enthusiast Course · Study Material 3 &amp; Exercises 4</div>
+        <h1>Probability — Topic-Wise NCERT Solutions</h1>
+        <p class="subtitle">All 231 questions from <strong>Gyanoday 1–8</strong> &amp; <strong>Exercises 1, 2, 3, 4, JM, JA</strong> organized <strong>topic-wise</strong> (from basic NCERT concepts to JEE Advanced) with Venn/Tree/Grid diagrams.</p>
+      </div>
+      <div class="stats-pill" id="statsPill">231 Questions · 8 Topics</div>
+    </div>
+  </header>
+
+  <section class="controls-bar">
+    <div class="container">
+      <div class="exercise-tabs" id="topicTabs" role="tablist" aria-label="Topic selector">
+        <button class="tab-btn active" data-topic="ALL">All Topics (231)</button>
+        <button class="tab-btn" data-topic="T1">1. Sample Space</button>
+        <button class="tab-btn" data-topic="T2">2. Classical &amp; P&amp;C</button>
+        <button class="tab-btn" data-topic="T3">3. Venn &amp; Addition</button>
+        <button class="tab-btn" data-topic="T4">4. Conditional</button>
+        <button class="tab-btn" data-topic="T5">5. Independence</button>
+        <button class="tab-btn" data-topic="T6">6. Total Prob.</button>
+        <button class="tab-btn" data-topic="T7">7. Bayes' Theorem</button>
+        <button class="tab-btn" data-topic="T8">8. Binomial &amp; Dist.</button>
+      </div>
+
+      <div class="filter-row">
+        <div class="topic-pills" id="sourcePills">
+          <button class="pill-btn active" data-src="ALL">All Sources</button>
+          <button class="pill-btn" data-src="GY">Gyanoday 1–8</button>
+          <button class="pill-btn" data-src="EX-1">Ex-1</button>
+          <button class="pill-btn" data-src="EX-2">Ex-2</button>
+          <button class="pill-btn" data-src="EX-3">Ex-3</button>
+          <button class="pill-btn" data-src="EX-4">Ex-4</button>
+          <button class="pill-btn" data-src="EX-JM">JEE-Main</button>
+          <button class="pill-btn" data-src="EX-JA">JEE-Adv</button>
+        </div>
+
+        <div class="search-actions">
+          <input type="search" id="searchInput" placeholder="Search topic, keyword, Ex-JM Q5, Gyanoday-4..." aria-label="Search probability questions" />
+          <label class="toggle-chip">
+            <input type="checkbox" id="showAnswersToggle" checked />
+            <span>Show Answers</span>
+          </label>
+          <button class="action-btn" id="expandAllBtn" type="button">Expand All</button>
+          <button class="action-btn" id="collapseAllBtn" type="button">Collapse All</button>
+          <button class="action-btn print-btn" id="printBtn" type="button">Print / PDF</button>
+        </div>
+      </div>
+
+      <div class="quick-jump-wrap">
+        <div class="quick-jump-header">
+          <span id="visibleCountLabel">Showing 231 questions (Topic-Wise Order)</span>
+        </div>
+        <div class="quick-jump-grid" id="quickJumpGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container main-content">
+    <div id="questionsContainer" class="questions-list"></div>
+    <div id="emptyState" class="empty-state hidden">
+      No matching questions found. Try clearing the search box or switching topics.
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      Complete Topic-Wise NCERT Solutions for <em>3_JAEMT_Probability_Eng_pdf (1).pdf</em> &amp; <em>4_JAEMT_Probability_EX_pdf.pdf</em> · Verified against official Answer Keys (pages 156–158).
+    </div>
+  </footer>
+
+  <script src="math.js"></script>
+  <script src="prob_viz.js"></script>
+  <script src="data/prob_gy1_4.js"></script>
+  <script src="data/prob_gy5_8.js"></script>
+  <script src="data/prob_ex1_2.js"></script>
+  <script src="data/prob_ex3_4.js"></script>
+  <script src="data/prob_jm.js"></script>
+  <script src="data/prob_ja.js"></script>
+  <script src="prob_app.js"></script>
+</body>
+</html>
