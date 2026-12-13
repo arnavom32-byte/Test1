@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>COM, Momentum &amp; Collision — Complete NCERT &amp; FBD Solutions (201 Qs)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div>
+        <div class="eyebrow">ALLEN Physics · Nurture Course · Complete Workbook</div>
+        <h1>Center of Mass, Momentum &amp; Collision</h1>
+        <p class="subtitle">All 201 questions solved by NCERT COM &amp; Momentum methods with <strong>X &amp; Y component equations</strong> (<em>x, y, v<sub>x</sub>, v<sub>y</sub>, e</em>) and <strong>Free Body Diagrams showing all forces</strong>.</p>
+      </div>
+      <div class="stats-pill" id="statsPill">201 Questions · 201 FBDs</div>
+    </div>
+  </header>
+
+  <section class="controls-bar">
+    <div class="container">
+      <div class="exercise-tabs" id="exerciseTabs" role="tablist" aria-label="Exercise selector">
+        <button class="tab-btn active" data-ex="ALL">All (201)</button>
+        <button class="tab-btn" data-ex="O-I">Exercise O-I (74)</button>
+        <button class="tab-btn" data-ex="O-II">Exercise O-II (50)</button>
+        <button class="tab-btn" data-ex="S">Exercise S (37)</button>
+        <button class="tab-btn" data-ex="JEE-MAIN">JEE-Main (32)</button>
+        <button class="tab-btn" data-ex="JEE-ADV">JEE-Adv (8)</button>
+      </div>
+
+      <div class="filter-row">
+        <div class="topic-pills" id="topicPills">
+          <button class="pill-btn active" data-topic="ALL">All Topics</button>
+          <button class="pill-btn" data-topic="A">A. COM Position</button>
+          <button class="pill-btn" data-topic="B">B. COM Motion &amp; Frame</button>
+          <button class="pill-btn" data-topic="C">C. Momentum Cons.</button>
+          <button class="pill-btn" data-topic="D">D. Collision &amp; Impulse</button>
+          <button class="pill-btn" data-topic="E">E. Variable Mass</button>
+        </div>
+
+        <div class="search-actions">
+          <input type="search" id="searchInput" placeholder="Search Q#, keyword (e.g. Q15, wedge, spring, bullet)..." aria-label="Search questions" />
+          <label class="toggle-chip">
+            <input type="checkbox" id="showAnswersToggle" checked />
+            <span>Show Answers</span>
+          </label>
+          <button class="action-btn" id="expandAllBtn" type="button">Expand All</button>
+          <button class="action-btn" id="collapseAllBtn" type="button">Collapse All</button>
+          <button class="action-btn print-btn" id="printBtn" type="button">Print / PDF</button>
+        </div>
+      </div>
+
+      <div class="quick-jump-wrap">
+        <div class="quick-jump-header">
+          <span id="visibleCountLabel">Showing 201 questions</span>
+          <span class="legend-inline">
+            <span class="leg-dot leg-grav"></span>Weight (mg)
+            <span class="leg-dot leg-norm"></span>Normal (N)
+            <span class="leg-dot leg-tens"></span>Tension / Spring
+            <span class="leg-dot leg-fric"></span>Friction (f)
+            <span class="leg-dot leg-ext"></span>External / Impulse
+            <span class="leg-dot leg-vel"></span>Velocity (v<sub>x</sub>, v<sub>y</sub>)
+          </span>
+        </div>
+        <div class="quick-jump-grid" id="quickJumpGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container main-content">
+    <div id="questionsContainer" class="questions-list"></div>
+    <div id="emptyState" class="empty-state hidden">
+      No matching questions found. Try clearing the search box or switching exercises.
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      Complete NCERT-Method Solutions for all 201 problems in <em>2-JANPH-COM _ Collision_Ex..pdf</em> · Verified against the official Answer Keys (pages 54–56).
+    </div>
+  </footer>
+
+  <script src="math.js"></script>
+  <script src="fbd.js"></script>
+  <script src="data/ex_o1_part1.js"></script>
+  <script src="data/ex_o1_part2.js"></script>
+  <script src="data/ex_o2.js"></script>
+  <script src="data/ex_s.js"></script>
+  <script src="data/ex_jeemain.js"></script>
+  <script src="data/ex_jeeadv.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
